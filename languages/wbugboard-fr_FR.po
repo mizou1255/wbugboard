@@ -1,604 +1,882 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WBugBoard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-09 13:41+0000\n"
-"PO-Revision-Date: 2024-11-18 17:31+0000\n"
-"Last-Translator: \n"
-"Language-Team: Français\n"
+"POT-Creation-Date: 2026-12-18 12:08+0100\n"
 "Language: fr_FR\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
-"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.6.11; wp-6.7\n"
-"X-Domain: wbugboard"
-
-#: includes/class-wbugboard-front.php:205
-msgid "A new ticket has been submitted by a user."
-msgstr "Un nouveau ticket a été soumis par un utilisateur."
-
-#. Description of the plugin
-msgid ""
-"A professional issue tracking and support ticket management plugin for "
-"WordPress. Easily manage and prioritize customer support tickets directly "
-"from your WordPress dashboard."
-msgstr ""
-"Un plugin professionnel de suivi des problèmes et de gestion des tickets de "
-"support pour WordPress. Gérez et priorisez facilement les tickets de support "
-"client directement depuis votre tableau de bord WordPress."
-
-#: languages/translations.php:94
-msgid "Access"
-msgstr "Accès"
-
-#: languages/translations.php:36
-msgid "Actions"
-msgstr "Actions"
-
-#: languages/translations.php:65
-msgid "Activate Maintenance Mode (except for authorized user)"
-msgstr "Activer le mode maintenance (sauf pour l'utilisateur autorisé)"
-
-#: languages/translations.php:66
-msgid "Activate Plugin in Frontend"
-msgstr "Activer le plugin dans le Frontend"
-
-#: languages/translations.php:43
-msgid "Add"
-msgstr "Ajouter"
-
-#: languages/translations.php:47
-msgid "Add a comment"
-msgstr "Ajouter un commentaire"
-
-#: languages/translations.php:17
-msgid "Add a new ticket"
-msgstr "Ajouter un nouveau ticket"
-
-#: languages/translations.php:90
-msgid "Add Method"
-msgstr "Ajouter une méthode"
-
-#: languages/translations.php:87
-msgid "Add Priority"
-msgstr "Ajouter une priorité"
-
-#: languages/translations.php:79
-msgid "Admin Email"
-msgstr "E-mail de l'Admin"
-
-#: languages/translations.php:67
-msgid "Allow Client to Change Ticket Status"
-msgstr "Permettre au client de modifier le statut du ticket"
-
-#: languages/translations.php:68
-msgid "Allow Client to delete Ticket"
-msgstr "Autoriser le client à supprimer les tickets"
-
-#: languages/translations.php:71
-msgid ""
-"Are you sure you want to delete this ticket? This action cannot be undone."
-msgstr ""
-"Êtes-vous sûr de vouloir supprimer ce ticket ? Cette action ne peut pas être "
-"annulée."
-
-#: languages/translations.php:98
-msgid "Assigned to"
-msgstr "Attribué à"
-
-#: languages/translations.php:27
-msgid "Browser Language"
-msgstr "Langue du navigateur"
-
-#: languages/translations.php:41 languages/translations.php:73
-msgid "Cancel"
-msgstr "Annuler"
-
-#: languages/translations.php:46
-msgid "Change status"
-msgstr "Changement de statut"
-
-#: languages/translations.php:15
-msgid "Closed"
-msgstr "Fermé"
-
-#: includes/class-wbugboard-app.php:295
-msgid "Comment cannot be empty"
-msgstr "Le commentaire ne peut pas être vide"
-
-#: languages/translations.php:48
-msgid "Comments"
-msgstr "Commentaires"
-
-#: languages/translations.php:42 languages/translations.php:72
-msgid "Confirm"
-msgstr "Confirmer"
-
-#: languages/translations.php:38
-msgid "Confirm status change"
-msgstr "Confirmer le changement de statut"
-
-#: languages/translations.php:70
-msgid "Confirm ticket deletion"
-msgstr "Confirmer la suppression du ticket"
-
-#: languages/translations.php:44
-msgid "Created by"
-msgstr "Créé par"
-
-#: languages/translations.php:45
-msgid "Creation date"
-msgstr "Date de création"
-
-#: includes/class-wbugboard-app.php:100
-#: includes/class-wbugboard-app.php:101
-msgid "Dashboard"
-msgstr "Tableau de bord"
-
-#: includes/class-wbugboard-front.php:183
-msgid "Database error when inserting attachment:"
-msgstr "Erreur de base de données lors de l'insertion d'une pièce jointe :"
-
-#: languages/translations.php:64
-msgid "Default ticket status"
-msgstr "Statut du ticket par défaut"
-
-#: languages/translations.php:69
-msgid "Delete ticket"
-msgstr "Supprimer le ticket"
-
-#: languages/translations.php:20
-msgid "Description"
-msgstr "Description"
-
-#: languages/translations.php:37
-msgid "Details"
-msgstr "Détails"
-
-#: languages/translations.php:39
-msgid "Do you really want to change the status of this ticket to"
-msgstr "Voulez-vous vraiment changer le statut de ce ticket en"
-
-#: languages/translations.php:86
-msgid "Edit Priority"
-msgstr "Modifier la priorité"
-
-#: languages/translations.php:76
-msgid "Email Customization"
-msgstr "Personnalisation des e-mails"
-
-#: languages/translations.php:60
-msgid "Email for admin"
-msgstr "E-mail pour l'administrateur"
-
-#: languages/translations.php:61
-msgid "Email for user"
-msgstr "E-mail pour l'utilisateur"
-
-#: languages/translations.php:83
-msgid "Email Message"
-msgstr "Message de l'e-mail"
-
-#: includes/class-wbugboard-settings.php:234
-msgid "Email settings saved successfully"
-msgstr "Les réglages de l'e-mail ont été sauvegardés avec succès"
-
-#: languages/translations.php:82
-msgid "Email Subject"
-msgstr "Objet de l'e-mail"
-
-#: languages/translations.php:58
-msgid "Emails settings"
-msgstr "Réglages des e-mails"
-
-#: languages/translations.php:77
-msgid "Enable Admin Notifications"
-msgstr "Activer les notifications à l'administrateur"
-
-#: languages/translations.php:78
-msgid "Enable User Notifications"
-msgstr "Activer les notifications aux utilisateurs"
-
-#: languages/translations.php:35
-msgid "Error"
-msgstr "Erreur"
-
-#: includes/class-wbugboard-app.php:310
-msgid "Error adding comment"
-msgstr "Erreur lors de l'ajout d'un commentaire"
-
-#: includes/class-wbugboard-settings.php:155
-msgid "Error adding priority"
-msgstr "Erreur d'ajout de priorité"
-
-#: includes/class-wbugboard-settings.php:199
-msgid "Error deleting priority"
-msgstr "Erreur de suppression de la priorité"
-
-#: includes/class-wbugboard-front.php:148
-msgid "Error inserting ticket into the database."
-msgstr "Erreur d'insertion du ticket dans la base de données."
-
-#: includes/class-wbugboard-settings.php:181
-msgid "Error updating priority"
-msgstr "Erreur de mise à jour de la priorité"
-
-#: includes/class-wbugboard-app.php:215
-msgid "Error updating ticket status"
-msgstr "Erreur de mise à jour du statut du ticket"
-
-#: includes/class-wbugboard-front.php:344
-msgid "Error updating ticket status."
-msgstr "Erreur de mise à jour du statut du ticket."
-
-#: includes/class-wbugboard-front.php:424
-msgid "Failed to delete the ticket."
-msgstr "Échec de la suppression du ticket."
-
-#: includes/class-wbugboard-front.php:189
-msgid "File upload failed:"
-msgstr "Le téléchargement du fichier a échoué :"
-
-#: languages/translations.php:57
-msgid "General settings"
-msgstr "Réglages généraux"
-
-#: includes/class-wbugboard-settings.php:226
-msgid "General settings saved successfully"
-msgstr "Les réglages généraux ont été sauvegardés avec succès"
-
-#: includes/class-wbugboard-settings.php:105
-msgid "Here are the details of your ticket."
-msgstr "Voici les détails de votre billet."
-
-#: languages/translations.php:34
-msgid "Hide page info"
-msgstr "Masquer les informations de la page"
-
-#. Author URI of the plugin
-#| msgid "https://moezbettoumi.com"
-msgid "https://moezbettoumi.fr"
-msgstr "https://moezbettoumi.fr"
-
-#. URI of the plugin
-msgid "https://wpit.melioze.com"
-msgstr "https://wpit.melioze.com"
-
-#: languages/translations.php:91
-msgid "ID"
-msgstr "ID"
-
-#: languages/translations.php:13
-msgid "In progress"
-msgstr "En cours"
-
-#: includes/class-wbugboard-settings.php:288
-msgid "Invalid data."
-msgstr "Données non valides."
-
-#: includes/class-wbugboard-settings.php:284
-msgid "Invalid input"
-msgstr "Entrée non valide"
-
-#: includes/class-wbugboard-app.php:287
-#: includes/class-wbugboard-settings.php:241
-#: includes/class-wbugboard-settings.php:260
-msgid "Invalid nonce"
-msgstr "Nonce non valide"
-
-#: includes/class-wbugboard-app.php:164
-#: includes/class-wbugboard-front.php:108
-#: includes/class-wbugboard-front.php:323
-#: includes/class-wbugboard-front.php:364
-#: includes/class-wbugboard-front.php:392
-msgid "Invalid nonce."
-msgstr "Nonce non valide."
-
-#: includes/class-wbugboard-front.php:96
-msgid "Maintenance"
-msgstr "Maintenance"
-
-#. Author of the plugin
-msgid "MELIOZE.dev"
-msgstr "MELIOZE.dev"
-
-#: includes/class-wbugboard-app.php:203
-msgid "Missing parameters"
-msgstr "Paramètres manquants"
-
-#: languages/translations.php:50
-msgid "My Tickets"
-msgstr "Mes tickets"
-
-#: languages/translations.php:92
-msgid "Name"
-msgstr "Nom"
-
-#: languages/translations.php:11
-msgid "New"
-msgstr "Nouveau"
-
-#: includes/class-wbugboard-front.php:204
-msgid "New Ticket"
-msgstr "Nouveau ticket"
-
-#: includes/class-wbugboard-app.php:267
-msgid "No comments found"
-msgstr "Aucun commentaire n'a été trouvé"
-
-#: includes/class-wbugboard-app.php:238
-msgid "No details found"
-msgstr "Aucun détail n'a été trouvé"
-
-#: includes/class-wbugboard-settings.php:128
-msgid "No priorities found"
-msgstr "Aucune priorité n'a été trouvée"
-
-#: languages/translations.php:32
-msgid "No referrer"
-msgstr "Pas de référent"
-
-#: languages/translations.php:81
-msgid "Notification Email"
-msgstr "E-mail de notification"
-
-#: languages/translations.php:55
-msgid "on"
-msgstr "le"
-
-#: languages/translations.php:25
-msgid "Page Title"
-msgstr "Titre de la page"
-
-#: languages/translations.php:24
-msgid "Page URL"
-msgstr "URL de la page"
-
-#: languages/translations.php:28
-msgid "Platform"
-msgstr "Plate-forme"
-
-#: wbugboard.php:182
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. translators: The free and PRO versions cannot run together.
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/wbugboard.php:99
+msgid "WBugBoard PRO is active and already includes everything in WBugBoard. You can deactivate WBugBoard: your tickets are kept."
+msgstr "WBugBoard PRO est actif et comprend déjà tout WBugBoard. Vous pouvez désactiver WBugBoard : vos tickets sont conservés."
+
+#. translators: %s: required PHP version.
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/wbugboard.php:101
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/wbugboard.php:111
+#, php-format
+msgid "WBugBoard requires PHP %s or higher."
+msgstr "WBugBoard nécessite PHP %s ou plus récent."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/wbugboard.php:112
 msgid "Plugin Activation Error"
 msgstr "Erreur d'activation du plugin"
 
-#: languages/translations.php:54
-msgid "Posted by"
-msgstr "Publié par"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-ui.php:36
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:28
+msgid "Tickets"
+msgstr "Tickets"
 
-#: languages/translations.php:85
-msgid "Priorities"
-msgstr "Priorités"
-
-#: languages/translations.php:59
-msgid "Priorities settings"
-msgstr "Réglages des priorités"
-
-#: languages/translations.php:22
-msgid "Priority"
-msgstr "Priorité"
-
-#: includes/class-wbugboard-settings.php:152
-msgid "Priority added successfully"
-msgstr "Priorité ajoutée avec succès"
-
-#: includes/class-wbugboard-settings.php:196
-msgid "Priority deleted successfully"
-msgstr "Priorité supprimée avec succès"
-
-#: languages/translations.php:89
-msgid "Priority Methods"
-msgstr "Méthodes de priorités"
-
-#: languages/translations.php:88
-msgid "Priority Name"
-msgstr "Nom de la priorité"
-
-#: includes/class-wbugboard-settings.php:142
-#: includes/class-wbugboard-settings.php:166
-msgid "Priority name is required"
-msgstr "Le nom de la priorité est obligatoire"
-
-#: includes/class-wbugboard-settings.php:178
-msgid "Priority updated successfully"
-msgstr "Priorité mise à jour avec succès"
-
-#: languages/translations.php:31
-msgid "Referrer"
-msgstr "Référent"
-
-#: languages/translations.php:97
-msgid "Required fields"
-msgstr "Champs obligatoires"
-
-#: languages/translations.php:14
-msgid "Resolved"
-msgstr "Résolu"
-
-#: languages/translations.php:93
-msgid "Role"
-msgstr "Rôle"
-
-#: languages/translations.php:75
-msgid "Save"
-msgstr "Sauvegarder"
-
-#: languages/translations.php:29
-msgid "Screen Resolution"
-msgstr "Résolution de l'écran"
-
-#: languages/translations.php:51
-msgid "Screenshot preview"
-msgstr "Aperçu de la capture d'écran"
-
-#: languages/translations.php:100
-msgid "Select team users"
-msgstr "Sélectionner les utilisateurs de l'équipe"
-
-#: languages/translations.php:49
-msgid "Send"
-msgstr "Envoyer"
-
-#: languages/translations.php:53
-msgid "Send ticket"
-msgstr "Envoyer le ticket"
-
-#: includes/class-wbugboard-settings.php:24
-#: includes/class-wbugboard-settings.php:25 languages/translations.php:56
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-ui.php:37
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:151
 msgid "Settings"
 msgstr "Réglages"
 
-#: languages/translations.php:18
-msgid "Show by page"
-msgstr "Afficher par page"
-
-#: languages/translations.php:33
-msgid "Show page info"
-msgstr "Afficher les informations de la page"
-
-#: languages/translations.php:9
-msgid "Statistics"
-msgstr "Statistiques"
-
-#: languages/translations.php:23
-msgid "Status"
-msgstr "Statut"
-
-#: languages/translations.php:52
-msgid "Submit ticket"
-msgstr "Soumettre un ticket"
-
-#: languages/translations.php:99
-msgid "Team Users"
-msgstr "Utilisateurs de l'équipe"
-
-#. %1$s is the plugin name, %2$s is the required PHP version.
-#: wbugboard.php:175
-#, php-format
-msgid "The %1$s plugin requires PHP version %2$s or higher."
-msgstr "L'extension %1$s nécessite la version PHP %2$s ou supérieure."
-
-#: includes/class-wbugboard-front.php:95
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-ui.php:132
 msgid "The site is currently under maintenance. Please come back later."
-msgstr ""
-"Le site est actuellement en cours de maintenance. Veuillez revenir plus tard."
+msgstr "Le site est actuellement en cours de maintenance. Veuillez revenir plus tard."
 
-#: languages/translations.php:96
-msgid "The status has been updated successfully"
-msgstr "Le statut a été mis à jour avec succès"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-ui.php:133
+msgid "Maintenance"
+msgstr "Maintenance"
 
-#: languages/translations.php:74
-msgid "The ticket has been successfully deleted."
-msgstr "Le ticket a été supprimé avec succès."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-notifications.php:92
+msgid "Open the ticket"
+msgstr "Ouvrir le ticket"
 
-#: includes/class-wbugboard-front.php:427
-msgid "Ticket deleted successfully."
-msgstr "Ticket supprimé avec succès."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:214
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:44
+msgid "Give the ticket a title."
+msgstr "Donnez un titre au ticket."
 
-#: includes/class-wbugboard-app.php:226
-#: includes/class-wbugboard-app.php:261
-msgid "Ticket not found"
-msgstr "Ticket non trouvé"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:217
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:274
+msgid "Invalid priority."
+msgstr "Priorité invalide."
 
-#: includes/class-wbugboard-front.php:332
-msgid "Ticket not found or access denied."
-msgstr "Ticket introuvable ou accès refusé."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:244
+msgid "The ticket could not be saved."
+msgstr "Le ticket n'a pas pu être enregistré."
 
-#: includes/class-wbugboard-front.php:404
-msgid "Ticket not found."
-msgstr "Le ticket n'a pas été trouvé."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:264
+msgid "Invalid status."
+msgstr "Statut invalide."
 
-#: includes/class-wbugboard-settings.php:104
-msgid "Ticket Notification"
-msgstr "Notification de ticket"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:283
+msgid "This person is not in the team."
+msgstr "Cette personne ne fait pas partie de l'équipe."
 
-#: includes/class-wbugboard-front.php:213
-msgid "Ticket Successfully Created"
-msgstr "Ticket créé avec succès"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:295
+msgid "The change could not be saved."
+msgstr "La modification n'a pas pu être enregistrée."
 
-#: languages/translations.php:95
-msgid "Ticket successfully created"
-msgstr "Ticket créé avec succès"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:317
+msgid "The ticket could not be deleted."
+msgstr "Le ticket n'a pas pu être supprimé."
 
-#: languages/translations.php:16
-msgid "Tickets list"
-msgstr "Liste des tickets"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:334
+msgid "Write a comment first."
+msgstr "Écrivez d'abord un commentaire."
 
-#: languages/translations.php:19
-msgid "Title"
-msgstr "Titre"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:347
+msgid "The comment could not be saved."
+msgstr "Le commentaire n'a pas pu être enregistré."
 
-#: includes/class-wbugboard-app.php:173
-#: includes/class-wbugboard-front.php:123
-msgid "Title and description are required."
-msgstr "Le titre et la description sont obligatoires."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:462
+msgid "Deleted user"
+msgstr "Utilisateur supprimé"
 
-#: languages/translations.php:10
-msgid "Total tickets"
-msgstr "Total des tickets"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-tickets.php:487
+msgid "You cannot make this change."
+msgstr "Vous ne pouvez pas faire cette modification."
 
-#: languages/translations.php:40
-msgid "Undo"
-msgstr "Retour"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:64
+msgid "New ticket #{ticket_id}: {ticket_title}"
+msgstr "Nouveau ticket n° {ticket_id} : {ticket_title}"
 
-#: languages/translations.php:80
-msgid "Use a Different Admin Email"
-msgstr "Utiliser un e-mail différent pour l'admin"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:65
+msgid "{actor} reported a problem on {page_url}."
+msgstr "{actor} a signalé un problème sur {page_url}."
 
-#: languages/translations.php:21
-msgid "User"
-msgstr "Utilisateur"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:68
+msgid "Ticket #{ticket_id} received"
+msgstr "Ticket n° {ticket_id} bien reçu"
 
-#: languages/translations.php:26
-msgid "User Agent"
-msgstr "User Agent"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:69
+msgid "Your ticket \"{ticket_title}\" has been sent. You will be notified of any reply."
+msgstr "Votre ticket « {ticket_title} » a bien été envoyé. Vous serez prévenu de chaque réponse."
 
-#: languages/translations.php:84
-msgid "User Email"
-msgstr "E-mail de l'utilisateur"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:72
+msgid "New comment on ticket #{ticket_id}"
+msgstr "Nouveau commentaire sur le ticket n° {ticket_id}"
 
-#: includes/class-wbugboard-front.php:243
-#: includes/class-wbugboard-front.php:291
-msgid "User not logged in."
-msgstr "L'utilisateur n'est pas connecté."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:73
+msgid "{actor} commented on \"{ticket_title}\": {comment}"
+msgstr "{actor} a commenté « {ticket_title} » : {comment}"
 
-#: languages/translations.php:63
-#| msgid "User Roles"
-msgid "User roles"
-msgstr "Rôles des utilisateurs"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:152
+msgid "New"
+msgstr "Nouveau"
 
-#: languages/translations.php:62
-msgid "User settings"
-msgstr "Réglages des utilisateurs"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:153
+msgid "In progress"
+msgstr "En cours"
 
-#: languages/translations.php:30
-msgid "Viewport Size"
-msgstr "Viewport Size"
-
-#: languages/translations.php:12
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:154
 msgid "Waiting"
 msgstr "En attente"
 
-#. Name of the plugin
-#: wbugboard.php:179 includes/class-wbugboard-app.php:90
-#: includes/class-wbugboard-app.php:91
-msgid "WBugBoard"
-msgstr "WBugBoard"
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:155
+msgid "Resolved"
+msgstr "Résolu"
 
-#: includes/class-wbugboard-front.php:408
-msgid "You are not authorized to delete this ticket."
-msgstr "Vous n'êtes pas autorisé à supprimer ce ticket."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:156
+msgid "Closed"
+msgstr "Fermé"
 
-#: includes/class-wbugboard-front.php:399
-msgid "You are not logged in."
-msgstr "Vous n'êtes pas connecté."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:186
+msgid "Keep at least one priority."
+msgstr "Gardez au moins une priorité."
 
-#: includes/class-wbugboard-settings.php:134
-msgid "You do not have permission to perform this action."
-msgstr "Vous n'êtes pas autorisé à effectuer cette action."
+#. translators: 1: priority name, 2: number of tickets.
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-options.php:196
+#, php-format
+msgid "\"%1$s\" is used by %2$d ticket(s). Change their priority before deleting it."
+msgstr "« %1$s » est utilisée par %2$d ticket(s). Changez leur priorité avant de la supprimer."
 
-#: includes/class-wbugboard-front.php:214
-msgid "Your ticket has been successfully created."
-msgstr "Votre ticket a été créé avec succès."
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-files.php:74
+msgid "Invalid data."
+msgstr "Données non valides."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-files.php:81
+msgid "This file type is not allowed."
+msgstr "Ce type de fichier n'est pas autorisé."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-files.php:92
+msgid "File upload failed:"
+msgstr "Le téléchargement du fichier a échoué :"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-files.php:176
+msgid "You do not have access to this file."
+msgstr "Vous n'avez pas accès à ce fichier."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/includes/class-wbugboard-files.php:184
+msgid "File not found."
+msgstr "Fichier introuvable."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:10
+msgid "Cancel"
+msgstr "Annuler"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:11
+msgid "Close"
+msgstr "Fermer"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:12
+msgid "Back"
+msgstr "Retour"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:13
+msgid "Save changes"
+msgstr "Enregistrer"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:14
+msgid "Changes saved"
+msgstr "Modifications enregistrées"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:15
+msgid "Delete"
+msgstr "Supprimer"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:16
+msgid "Ticket deleted"
+msgstr "Ticket supprimé"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:17
+msgid "Loading…"
+msgstr "Chargement…"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:18
+msgid "Try again"
+msgstr "Réessayer"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:19
+msgid "just now"
+msgstr "à l'instant"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:20
+msgid "(optional)"
+msgstr "(facultatif)"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:21
+msgid "Nobody"
+msgstr "Personne"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:22
+msgid "The site cannot be reached. Check your connection, then try again."
+msgstr "Le site est injoignable. Vérifiez votre connexion, puis réessayez."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:23
+msgid "Your session has expired. Reload the page, then try again."
+msgstr "Votre session a expiré. Rechargez la page, puis réessayez."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:24
+msgid "The server returned an error ({code}). Try again."
+msgstr "Le serveur a renvoyé une erreur ({code}). Réessayez."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:27
+msgid "Ticket"
+msgstr "Ticket"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:29
+msgid "Title"
+msgstr "Titre"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:30
+msgid "Description"
+msgstr "Description"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:31
+msgid "Status"
+msgstr "Statut"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:32
+msgid "Priority"
+msgstr "Priorité"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:33
+msgid "Assigned to"
+msgstr "Attribué à"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:34
+msgid "Created by"
+msgstr "Créé par"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:35
+msgid "Created"
+msgstr "Création"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:36
+msgid "Screen"
+msgstr "Écran"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:37
+msgid "Screenshot"
+msgstr "Capture d'écran"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:38
+msgid "Comments"
+msgstr "Commentaires"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:39
+msgid "Desktop"
+msgstr "Ordinateur"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:40
+msgid "WordPress admin"
+msgstr "Administration WordPress"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:43
+msgid "E.g. The menu hides the logo"
+msgstr "Ex. : Le menu cache le logo"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:45
+msgid "Send ticket"
+msgstr "Envoyer le ticket"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:46
+msgid "Sending…"
+msgstr "Envoi…"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:47
+msgid "Ticket #{id} sent"
+msgstr "Ticket n° {id} envoyé"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:48
+msgid "Bold"
+msgstr "Gras"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:49
+msgid "Italic"
+msgstr "Italique"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:50
+msgid "Bulleted list"
+msgstr "Liste à puces"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:51
+msgid "Numbered list"
+msgstr "Liste numérotée"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:52
+msgid "Link"
+msgstr "Lien"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:53
+msgid "Link address"
+msgstr "Adresse du lien"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:56
+msgid "Report"
+msgstr "Signaler"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:57
+msgid "Report a problem"
+msgstr "Signaler un problème"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:58
+msgid "Capturing…"
+msgstr "Capture…"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:59
+msgid "The screenshot could not be taken. Try again."
+msgstr "La capture d'écran a échoué. Réessayez."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:60
+msgid "Click on the problem"
+msgstr "Cliquez sur le problème"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:61
+msgid "Capture the whole screen"
+msgstr "Capturer tout l'écran"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:62
+msgid "Show tickets on the page"
+msgstr "Afficher les tickets sur la page"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:63
+msgid "Hide tickets on the page"
+msgstr "Masquer les tickets sur la page"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:64
+msgid "Open ticket #{id}: {title}"
+msgstr "Ouvrir le ticket n° {id} : {title}"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:65
+msgid "Open the board"
+msgstr "Ouvrir le tableau de bord"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:66
+msgid "No ticket yet. Use \"Report\" to create the first one."
+msgstr "Aucun ticket pour l'instant. Utilisez « Signaler » pour créer le premier."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:67
+msgid "Show more"
+msgstr "Afficher plus"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:68
+msgid "Close without sending the ticket?"
+msgstr "Fermer sans envoyer le ticket ?"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:69
+msgid "Close without sending"
+msgstr "Fermer sans envoyer"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:70
+msgid "Annotation tools"
+msgstr "Outils d'annotation"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:71
+msgid "Move"
+msgstr "Déplacer"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:72
+msgid "Arrow"
+msgstr "Flèche"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:73
+msgid "Rectangle"
+msgstr "Rectangle"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:74
+msgid "Ellipse"
+msgstr "Ellipse"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:75
+msgid "Pencil"
+msgstr "Crayon"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:76
+msgid "Text"
+msgstr "Texte"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:77
+msgid "Hide an area"
+msgstr "Masquer une zone"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:78
+msgid "Crop"
+msgstr "Recadrer"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:79
+msgid "Color {value}"
+msgstr "Couleur {value}"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:80
+msgid "Thickness"
+msgstr "Épaisseur"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:81
+msgid "Type your text"
+msgstr "Saisissez votre texte"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:82
+msgid "Undo"
+msgstr "Annuler la dernière action"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:83
+msgid "Redo"
+msgstr "Rétablir"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:84
+msgid "Show the whole image"
+msgstr "Afficher toute l'image"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:87
+msgid "Reported by {name}"
+msgstr "Signalé par {name}"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:88
+msgid "Open full size"
+msgstr "Ouvrir en taille réelle"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:89
+msgid "Download the attachment"
+msgstr "Télécharger la pièce jointe"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:90
+msgid "Page and browser"
+msgstr "Page et navigateur"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:91
+msgid "Page"
+msgstr "Page"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:92
+msgid "Page title"
+msgstr "Titre de la page"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:93
+msgid "Previous page"
+msgstr "Page précédente"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:94
+msgid "Browser"
+msgstr "Navigateur"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:95
+msgid "Language"
+msgstr "Langue"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:96
+msgid "System"
+msgstr "Système"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:97
+msgid "Screen size"
+msgstr "Taille de l'écran"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:98
+msgid "Window size"
+msgstr "Taille de la fenêtre"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:99
+msgid "Permanently delete this ticket, its comments, its files and its time spent?"
+msgstr "Supprimer définitivement ce ticket, ses commentaires, ses fichiers et son temps passé ?"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:100
+msgid "{name} created the ticket"
+msgstr "{name} a créé le ticket"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:101
+msgid "{name} changed the status to {value}"
+msgstr "{name} a changé le statut : {value}"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:102
+msgid "{name} changed the priority to {value}"
+msgstr "{name} a changé la priorité : {value}"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:103
+msgid "{name} assigned the ticket to {value}"
+msgstr "{name} a attribué le ticket à {value}"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:104
+msgid "{name} removed the assignment"
+msgstr "{name} a retiré l'attribution"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:105
+msgid "{name} archived the ticket"
+msgstr "{name} a archivé le ticket"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:106
+msgid "{name} restored the ticket"
+msgstr "{name} a restauré le ticket"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:107
+msgid "Add a comment"
+msgstr "Ajouter un commentaire"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:108
+msgid "Comment"
+msgstr "Commenter"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:110
+msgid "WBugBoard pages"
+msgstr "Pages de WBugBoard"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:111
+msgid "{count} tickets to deal with"
+msgstr "{count} tickets à traiter"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:112
+msgid "One ticket to deal with"
+msgstr "Un ticket à traiter"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:113
+msgid "Everything is dealt with"
+msgstr "Tout est traité"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:114
+msgid "Mark as resolved"
+msgstr "Marquer comme résolu"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:115
+msgid "See on the page"
+msgstr "Voir sur la page"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:116
+msgid "Previous ticket"
+msgstr "Ticket précédent"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:117
+msgid "Next ticket"
+msgstr "Ticket suivant"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:118
+msgid "Priority and person"
+msgstr "Priorité et personne"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:119
+msgid "Your first ticket in three steps"
+msgstr "Votre premier ticket en trois étapes"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:120
+msgid "Point at the problem"
+msgstr "Montrez le problème"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:121
+msgid "On the site, click \"Report\", then the spot that is wrong."
+msgstr "Sur le site, cliquez sur « Signaler », puis sur l'endroit qui pose problème."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:122
+msgid "Say what is wrong"
+msgstr "Dites ce qui ne va pas"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:123
+msgid "The screenshot is already taken. Draw on it, add a title, send."
+msgstr "La capture est déjà prise. Dessinez dessus, donnez un titre, envoyez."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:124
+msgid "Follow the fix"
+msgstr "Suivez la correction"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:125
+msgid "The ticket arrives here. Move it from column to column until it is resolved."
+msgstr "Le ticket arrive ici. Déplacez-le de colonne en colonne jusqu'à sa résolution."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:126
+msgid "Open the site"
+msgstr "Ouvrir le site"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:127
+msgid "Is something wrong on this page?"
+msgstr "Un problème sur cette page ?"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:128
+msgid "Click \"Report\", then the spot that is wrong. The screenshot is taken for you."
+msgstr "Cliquez sur « Signaler », puis sur l'endroit qui pose problème. La capture se fait toute seule."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:129
+msgid "All tickets"
+msgstr "Tous"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:130
+msgid "Assigned to me"
+msgstr "Attribués à moi"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:131
+msgid "Created by me"
+msgstr "Créés par moi"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:132
+msgid "Tickets by status"
+msgstr "Tickets par statut"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:133
+msgid "Title, page or number"
+msgstr "Titre, page ou numéro"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:134
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:135
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:136
+msgid "View"
+msgstr "Affichage"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:137
+msgid "List"
+msgstr "Liste"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:138
+msgid "Columns"
+msgstr "Colonnes"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:139
+msgid "Light theme"
+msgstr "Thème clair"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:140
+msgid "Dark theme"
+msgstr "Thème sombre"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:141
+msgid "No ticket matches these filters."
+msgstr "Aucun ticket ne correspond à ces filtres."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:142
+msgid "{count} ticket(s)"
+msgstr "{count} ticket(s)"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:143
+msgid "Tickets per page"
+msgstr "Tickets par page"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:144
+msgid "{count} per page"
+msgstr "{count} par page"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:145
+msgid "Page {page} of {pages}"
+msgstr "Page {page} sur {pages}"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:146
+msgid "Previous"
+msgstr "Précédent"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:147
+msgid "Next"
+msgstr "Suivant"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:148
+msgid "Only the {count} most recent of {total} tickets are shown. Use the filters to see the others."
+msgstr "Seuls les {count} tickets les plus récents sur {total} sont affichés. Utilisez les filtres pour voir les autres."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:152
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:153
+msgid "General"
+msgstr "Général"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:154
+msgid "Team and access"
+msgstr "Équipe et accès"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:155
+msgid "Emails"
+msgstr "E-mails"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:156
+msgid "Priorities"
+msgstr "Priorités"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:157
+msgid "Show the \"Report\" button on the site"
+msgstr "Afficher le bouton « Signaler » sur le site"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:158
+msgid "Only your team and the chosen roles see it, never visitors."
+msgstr "Seuls votre équipe et les rôles choisis le voient, jamais les visiteurs."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:159
+msgid "Clients can change the status of their tickets"
+msgstr "Les clients peuvent changer le statut de leurs tickets"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:160
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:162
+msgid "Otherwise, only the team can."
+msgstr "Sinon, seule l'équipe le peut."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:161
+msgid "Clients can delete their tickets"
+msgstr "Les clients peuvent supprimer leurs tickets"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:163
+msgid "Maintenance mode"
+msgstr "Mode maintenance"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:164
+msgid "Visitors see a maintenance page. Your team and the chosen roles still see the site."
+msgstr "Les visiteurs voient une page de maintenance. Votre équipe et les rôles choisis voient toujours le site."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:165
+msgid "Delete everything when the plugin is uninstalled"
+msgstr "Tout supprimer à la désinstallation de l'extension"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:166
+msgid "Tickets, comments, files and settings will be permanently lost."
+msgstr "Les tickets, commentaires, fichiers et réglages seront définitivement perdus."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:167
+msgid "Status of new tickets"
+msgstr "Statut des nouveaux tickets"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:168
+msgid "Team"
+msgstr "Équipe"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:169
+msgid "These people can be assigned. They see their own tickets in the board, without being administrators."
+msgstr "Ces personnes peuvent se voir attribuer des tickets. Elles voient les leurs dans le tableau, sans être administratrices."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:170
+msgid "Add someone"
+msgstr "Ajouter une personne"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:171
+msgid "Name or email"
+msgstr "Nom ou e-mail"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:172
+msgid "No user found."
+msgstr "Aucun utilisateur trouvé."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:173
+msgid "Remove {name}"
+msgstr "Retirer {name}"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:174
+msgid "Roles that can report"
+msgstr "Rôles autorisés à signaler"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:175
+msgid "Users with these roles see the \"Report\" button and follow their own tickets."
+msgstr "Les utilisateurs qui ont ces rôles voient le bouton « Signaler » et suivent leurs propres tickets."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:176
+msgid "Send new tickets to"
+msgstr "Envoyer les nouveaux tickets à"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:177
+msgid "Leave empty to use the address of the site administrator."
+msgstr "Laissez vide pour utiliser l'adresse de l'administrateur du site."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:178
+msgid "In subjects and messages, these variables are replaced:"
+msgstr "Dans les objets et les messages, ces variables sont remplacées :"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:179
+msgid "New ticket, for you"
+msgstr "Nouveau ticket, pour vous"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:180
+msgid "New ticket, for its author"
+msgstr "Nouveau ticket, pour son auteur"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:181
+msgid "New comment"
+msgstr "Nouveau commentaire"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:182
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:183
+msgid "Send this email"
+msgstr "Envoyer cet e-mail"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:184
+msgid "Subject"
+msgstr "Objet"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:185
+msgid "Message"
+msgstr "Message"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:186
+msgid "From the least to the most urgent."
+msgstr "De la moins urgente à la plus urgente."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:187
+msgid "Priority name"
+msgstr "Nom de la priorité"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:188
+msgid "Move up"
+msgstr "Monter"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:189
+msgid "Move down"
+msgstr "Descendre"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:190
+msgid "Add a priority"
+msgstr "Ajouter une priorité"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:191
+msgid "WBugBoard PRO"
+msgstr "WBugBoard PRO"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:192
+msgid "Need more for your clients?"
+msgstr "Besoin de plus pour vos clients ?"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:193
+msgid "WBugBoard PRO adds what agencies and freelancers use every day:"
+msgstr "WBugBoard PRO ajoute ce que les agences et les freelances utilisent chaque jour :"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:194
+msgid "A \"Report\" button in the WordPress admin too, for back-office problems"
+msgstr "Un bouton « Signaler » aussi dans l'administration de WordPress, pour les problèmes du back-office"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:195
+msgid "Guest links: clients report without a WordPress account"
+msgstr "Liens invités : vos clients signalent sans compte WordPress"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:196
+msgid "Attachments, archives and a ticket form in the board"
+msgstr "Pièces jointes, archives et création de tickets depuis le tableau"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:197
+msgid "Filters by priority, person and screen, CSV export"
+msgstr "Filtres par priorité, personne et écran, export CSV"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:198
+msgid "Timer per ticket and a printable time report with amounts"
+msgstr "Chronomètre par ticket et relevé de temps imprimable, avec montants"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:199
+msgid "Six emails, including assignment, @mentions and status changes"
+msgstr "Six e-mails, dont l'attribution, les @mentions et les changements de statut"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:200
+msgid "Slack, Discord, webhooks and GitHub issues"
+msgstr "Slack, Discord, webhooks et issues GitHub"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:201
+msgid "Mobile and tablet preview, JavaScript errors and site versions"
+msgstr "Aperçu mobile et tablette, erreurs JavaScript et versions du site"
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:202
+msgid "Your tickets, comments and settings are kept when you switch."
+msgstr "Vos tickets, commentaires et réglages sont conservés quand vous passez à PRO."
+
+#: /private/tmp/claude-501/s/717387973160/scratchpad/dev/build/wbugboard/languages/translations.php:203
+msgid "Discover WBugBoard PRO"
+msgstr "Découvrir WBugBoard PRO"

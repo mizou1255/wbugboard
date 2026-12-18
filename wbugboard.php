@@ -1,184 +1,114 @@
 <?php
 /**
  * Plugin Name: WBugBoard
- * Description: A professional issue tracking and support ticket management plugin for WordPress. Easily manage and prioritize customer support tickets directly from your WordPress dashboard.
- * Plugin URI: https://wpit.melioze.com
- * Version: 1.0.0
- * Author: MELIOZE.dev
+ * Description: Visual bug reports on your WordPress site: click on the problem, annotate the screenshot, follow the fix on a board.
+ * Plugin URI: https://wordpress.org/plugins/wbugboard/
+ * Version: 2.0.0
+ * Author: Moez Bettoumi
  * Author URI: https://moezbettoumi.fr
  * Text Domain: wbugboard
  * Domain Path: /languages/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.2
- * Tested up to: 6.7.1
+ * Tested up to: 7.2
  * Requires PHP: 8.0
- * Tags:
  */
 
 if (!defined('ABSPATH')) {
-    exit; // Exit if accessed directly.
+    exit;
 }
+
 final class WBugBoard
 {
-    /**
-     * Plugin version
-     *
-     * @var string
-     */
-    public $version = '1.0.0';
+    public $version = '2.0.0';
 
-    /**
-     * Minimum required PHP version
-     *
-     * @var string
-     */
     private $min_php = '8.0';
 
     private $container = [];
 
-    /**
-     * Singleton instance
-     *
-     * @var WBugBoard
-     */
     private static $instance;
 
-    /**
-     * Initialize the plugin
-     *
-     * @return WBugBoard
-     */
     public static function init()
     {
-        if (!isset(self::$instance) && !(self::$instance instanceof WBugBoard)) {
-            self::$instance = new WBugBoard();
+        if (!self::$instance) {
+            self::$instance = new self();
             self::$instance->setup();
         }
 
         return self::$instance;
     }
 
-    /**
-     * Setup the plugin
-     *
-     * @return void
-     */
     private function setup()
     {
-        register_activation_hook(__FILE__, [$this, 'auto_deactivate']);
+        register_activation_hook(__FILE__, [$this, 'check_requirements']);
 
-        if (!$this->is_supported_php()) {
+        // WBugBoard PRO utilise les mêmes données : il prend le relais quand il est actif.
+        if (!$this->is_supported_php() || class_exists('WBugBoardPRO', false) || defined('WBBD_VERSION')) {
+            add_action('admin_notices', [$this, 'pro_notice']);
+
             return;
         }
 
         $this->define_constants();
-        $this->includes();
-        $this->instantiate();
-        $this->init_actions();
+        foreach (['options', 'access', 'files', 'tickets', 'notifications', 'migrations', 'rest', 'ui'] as $name) {
+            require_once WBBD_INCLUDES . "/class-wbugboard-$name.php";
+        }
+        $this->container['migration'] = new WBugBoard\Includes\WBugBoard_Migrations();
+        $this->container['files'] = new WBugBoard\Includes\WBugBoard_Files();
+        $this->container['rest'] = new WBugBoard\Includes\WBugBoard_Rest();
+        $this->container['ui'] = new WBugBoard\Includes\WBugBoard_UI();
+
+        add_action('init', [$this, 'localization_setup']);
+        register_activation_hook(__FILE__, [$this->container['migration'], 'plugin_activation']);
     }
 
-    /**
-     * Define plugin constants
-     *
-     * @return void
-     */
     private function define_constants()
     {
         global $wpdb;
         define('WBBD_VERSION', $this->version);
-        define('WBBD_PREFIX', $wpdb->prefix);
-        define('WBBD_PATH', dirname(__FILE__));
+        define('WBBD_FILE', __FILE__);
+        define('WBBD_PATH', __DIR__);
         define('WBBD_INCLUDES', WBBD_PATH . '/includes');
         define('WBBD_URL', plugins_url('', __FILE__));
-
-        define('WBBD_TICKETS', WBBD_PREFIX . 'wbbd_tickets');
-        define('WBBD_PRIORITIES', WBBD_PREFIX . 'wbbd_priorities');
-        define('WBBD_COMMENTS', WBBD_PREFIX . 'wbbd_ticket_comments');
-        define('WBBD_USERS', WBBD_PREFIX . 'users');
-
+        define('WBBD_TICKETS', $wpdb->prefix . 'wbbd_tickets');
+        define('WBBD_PRIORITIES', $wpdb->prefix . 'wbbd_priorities');
+        define('WBBD_COMMENTS', $wpdb->prefix . 'wbbd_ticket_comments');
+        define('WBBD_EVENTS', $wpdb->prefix . 'wbbd_events');
+        define('WBBD_PRO_URL', 'https://moezbettoumi.fr/wbugboard');
     }
 
-    /**
-     * Include required files
-     *
-     * @return void
-     */
-    private function includes()
-    {
-        require_once WBBD_INCLUDES . '/API/Routes.php';
-        require_once WBBD_INCLUDES . '/class-wbugboard-migrations.php';
-        require_once WBBD_INCLUDES . '/class-wbugboard-app.php';
-        require_once WBBD_INCLUDES . '/class-wbugboard-front.php';
-        require_once WBBD_INCLUDES . '/class-wbugboard-settings.php';
-    }
-
-    /**
-     * Instantiate necessary classes or services
-     *
-     * @return void
-     */
-    private function instantiate()
-    {
-        $this->container['routes'] = new WBugBoard\Includes\API\WBugBoard_Routes();
-        $this->container['migration'] = new WBugBoard\Includes\WBugBoard_Migrations();
-        $this->container['app'] = new WBugBoard\Includes\WBugBoard_App();
-        $this->container['front'] = new WBugBoard\Includes\WBugBoard_Front();
-        $this->container['settings'] = new WBugBoard\Includes\WBugBoard_Settings();
-    }
-
-    /**
-     * Initialize actions and hooks
-     *
-     * @return void
-     */
-    private function init_actions()
-    {
-        add_action('init', [$this, 'localization_setup']);
-        register_activation_hook(__FILE__, [$this->container['migration'], 'plugin_activation']);
-        register_deactivation_hook(__FILE__, [$this->container['migration'], 'plugin_desactivation']);
-    }
-
-    /**
-     * Setup plugin localization
-     *
-     * @return void
-     */
     public function localization_setup()
     {
         load_plugin_textdomain('wbugboard', false, dirname(plugin_basename(__FILE__)) . '/languages/');
     }
 
-    /**
-     * Check if the PHP version is supported
-     *
-     * @return bool
-     */
     public function is_supported_php()
     {
         return version_compare(PHP_VERSION, $this->min_php, '>=');
     }
 
-    /**
-     * Deactivate the plugin if the PHP version is not supported
-     *
-     * @return void
-     */
-    public function auto_deactivate()
+    public function pro_notice()
+    {
+        global $pagenow;
+        if ($pagenow !== 'plugins.php' || !current_user_can('activate_plugins')) {
+            return;
+        }
+        $message = $this->is_supported_php()
+            /* translators: The free and PRO versions cannot run together. */
+            ? __('WBugBoard PRO is active and already includes everything in WBugBoard. You can deactivate WBugBoard: your tickets are kept.', 'wbugboard')
+            /* translators: %s: required PHP version. */
+            : sprintf(__('WBugBoard requires PHP %s or higher.', 'wbugboard'), $this->min_php);
+        printf('<div class="notice notice-info"><p>%s</p></div>', esc_html($message));
+    }
+
+    public function check_requirements()
     {
         if (!$this->is_supported_php()) {
             deactivate_plugins(plugin_basename(__FILE__));
-
-            // translators: %1$s is the plugin name, %2$s is the required PHP version.
             wp_die(
-                sprintf(
-                    esc_html__(
-                        'The %1$s plugin requires PHP version %2$s or higher.',
-                        'wbugboard'
-                    ),
-                    esc_html__('WBugBoard', 'wbugboard'),
-                    esc_html($this->min_php)
-                ),
+                /* translators: %s: required PHP version. */
+                esc_html(sprintf(__('WBugBoard requires PHP %s or higher.', 'wbugboard'), $this->min_php)),
                 esc_html__('Plugin Activation Error', 'wbugboard'),
                 ['response' => 200, 'back_link' => true]
             );
@@ -186,9 +116,4 @@ final class WBugBoard
     }
 }
 
-/**
- * Initialize the WBugBoard plugin
- *
- * @return WBugBoard
- */
 WBugBoard::init();

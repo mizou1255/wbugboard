@@ -1,971 +1,305 @@
 <template>
-  <div class="container p-4 grid grid-cols-12 gap-4">
-    <div class="col-span-12 lg:col-span-3 bg-white shadow-md p-4 rounded-lg">
-      <h3 class="text-xl font-bold mb-4">{{ translations.statistics }}</h3>
-      <div class="space-y-3">
-        <div class="stat">
-          <div class="stat-title">{{ translations.total_tickets }}</div>
-          <div class="stat-value">{{ totalTicket }}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-title">{{ translations.new }}</div>
-          <div class="stat-value">{{ ticketsNew }}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-title">{{ translations.waiting }}</div>
-          <div class="stat-value">{{ ticketsWaiting }}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-title">{{ translations.in_progress }}</div>
-          <div class="stat-value">{{ ticketsInProgress }}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-title">{{ translations.resolved }}</div>
-          <div class="stat-value">{{ ticketsResolved }}</div>
-        </div>
-        <div class="stat">
-          <div class="stat-title">{{ translations.closed }}</div>
-          <div class="stat-value">{{ ticketsClosed }}</div>
-        </div>
+  <div class="page">
+    <AppBand page="tickets" :title="headline">
+      <template #actions>
+      </template>
+      <section class="spread" :aria-label="t('by_status')">
+        <button
+          v-for="status in STATUSES"
+          :key="status"
+          type="button"
+          :class="`is-${status}`"
+          :style="{ flexGrow: stats?.total ? stats.statuses[status] : 1 }"
+          :aria-pressed="filters.status === status"
+          @click="toggleStatus(status)"
+        >
+          <strong>{{ stats?.statuses[status] ?? "" }}</strong>
+          {{ statusName(status) }}
+        </button>
+      </section>
+    </AppBand>
+
+    <div class="toolbar">
+      <nav v-if="scopes.length > 1" class="tabs" :aria-label="t('tickets')">
+        <button v-for="value in scopes" :key="value" type="button" :aria-pressed="filters.scope === value" @click="filters.scope = value">{{ t(`scope_${value || "all"}`) }}</button>
+      </nav>
+      <label class="search">
+        <Search :size="16" />
+        <input v-model="search" type="search" :placeholder="t('search_tickets')" :aria-label="t('search_tickets')" />
+      </label>
+      <button v-if="filtered" type="button" class="btn btn-quiet" @click="clearFilters">{{ t("clear_filters") }}</button>
+      <div class="segments" role="group" :aria-label="t('view')">
+        <button v-for="item in views" :key="item.value" type="button" :class="{ active: view === item.value }" :aria-pressed="view === item.value" @click="setView(item.value)">
+          <component :is="item.icon" :size="16" /> {{ t(item.label) }}
+        </button>
       </div>
     </div>
 
-    <div class="col-span-12 lg:col-span-9 bg-white shadow-md p-4 rounded-lg">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-xl font-bold">{{ translations.tickets_list }}</h3>
-        <button class="btn btn-primary rounded-full" @click="openTicketModal">
-          <i class="fas fa-plus-circle mr-2"></i>
-          {{ translations.add_new_ticket }}
-        </button>
-      </div>
+    <p v-if="error" class="empty">
+      {{ error }}<br />
+      <button type="button" class="btn" @click="load">{{ t("retry") }}</button>
+    </p>
+    <WelcomeGuide v-else-if="stats && !stats.total && !filtered" />
+    <p v-else-if="result && !result.total && view === 'list'" class="empty">
+      {{ t("no_match") }}
+    </p>
 
-      <div v-if="loading">
-        <!-- Skeleton loader -->
-        <div
-          v-for="n in skeletonRows"
-          :key="n"
-          class="flex flex-col gap-4 w-full"
-        >
-          <div class="flex gap-4 items-center">
-            <div class="skeleton w-16 h-16 rounded-full shrink-0"></div>
-            <div class="flex flex-col gap-4 w-full">
-              <div class="skeleton h-4 w-full"></div>
-              <div class="skeleton h-4 w-full"></div>
-            </div>
-          </div>
-          <div class="divider my-1"></div>
-        </div>
-      </div>
-
-      <div v-else class="w-full">
-        <div class="flex items-center">
-          <label for="perPageSelect" class="mr-2">{{
-            translations.show_per_page
-          }}</label>
-          <select
-            id="perPageSelect"
-            v-model="perPage"
-            @change="perPageChanged"
-            class="select select-bordered"
-          >
-            <option
-              v-for="option in perPageOptions"
-              :key="option"
-              :value="option"
-            >
-              {{ option }}
-            </option>
-          </select>
-        </div>
-        <table class="table w-full">
-          <thead>
-            <tr>
-              <th>{{ translations.title }}</th>
-              <th>{{ translations.user }}</th>
-              <th>{{ translations.priority }}</th>
-              <th>{{ translations.status }}</th>
-              <th>{{ translations.actions }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="ticket in tickets" :key="ticket.id">
-              <td>{{ ticket.title }}</td>
-              <td>{{ ticket.user_display_name }}</td>
-              <td>{{ ticket.priority_name }}</td>
-              <td>
-                <span
-                  :class="[
-                    'px-2 py-1 rounded-full text-xs font-semibold',
-                    getStatusLabel(ticket.status).colorClass,
-                  ]"
-                >
-                  {{ getStatusLabel(ticket.status).label }}
-                </span>
-              </td>
-              <td>
-                <button
-                  @click="viewTicketDetails(ticket)"
-                  class="btn btn-sm btn-outline"
-                >
-                  {{ translations.details }}
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="join flex justify-center mt-6 pt-4">
-          <button
-            v-for="pageNumber in paginationButtons"
-            :key="pageNumber"
-            class="join-item btn"
-            :class="{
-              'btn-disabled':
-                pageNumber === '...' || pageNumber === currentPage,
-            }"
-            @click="goToPage(pageNumber)"
-          >
-            {{ pageNumber }}
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal de confirmation pour la suppression -->
-    <dialog id="delete-confirmation-modal" class="modal">
-      <div class="modal-box">
-        <h3 class="text-lg font-bold mb-4">
-          {{ translations.confirm_delete_ticket }}
-        </h3>
-        <p>{{ translations.delete_ticket_warning }}</p>
-
-        <div class="modal-action flex justify-between">
-          <button
-            @click="closeDeleteConfirmationModal"
-            class="btn btn-secondary"
-          >
-            {{ translations.cancel }}
-          </button>
-          <button @click="confirmDeleteTicket" class="btn btn-danger">
-            {{ translations.confirm_delete }}
-          </button>
-        </div>
-      </div>
-    </dialog>
-
-    <dialog id="confirmation-modal" class="modal">
-      <div class="modal-box">
-        <h3 class="text-lg font-bold mb-4">
-          {{ translations.confirm_status_change }}
-        </h3>
-        <p>
-          {{ translations.description_status_change }} "<strong>{{
-            selectedStatusLabel
-          }}</strong
-          >" ?
-        </p>
-
-        <div class="modal-action flex justify-between">
-          <button @click="closeConfirmationModal" class="btn btn-secondary">
-            {{ translations.cancel }}
-          </button>
-          <button @click="confirmStatusChange" class="btn btn-primary">
-            {{ translations.confirm }}
-          </button>
-        </div>
-      </div>
-    </dialog>
-
-    <dialog id="ticket-modal" class="modal">
-      <div class="modal-box">
-        <button
-          @click.prevent="closeTicketModal"
-          class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-        >
-          ✕
-        </button>
-        <h3 class="text-lg font-bold mb-4">
-          {{ translations.add_new_ticket }}
-        </h3>
-
-        <form @submit.prevent="createTicket">
-          <div
-            :class="['wpit-group', { 'input-error': errors.title }]"
-            class="form-control mb-4"
-          >
-            <label class="wpit-label label" for="title">{{
-              translations.title
-            }}</label>
-            <input
-              v-model="newTicket.title"
-              type="text"
-              id="title"
-              class="wpit-input input input-bordered"
-            />
-          </div>
-
-          <div
-            :class="['form-control', { 'input-error': errors.content }]"
-            class="mb-4"
-          >
-            <label class="wpit-label label" for="content">{{
-              translations.description
-            }}</label>
-            <div>
-              <vue-editor
-                v-model="newTicket.content"
-                :editorToolbar="toolbarOptions"
-              ></vue-editor>
-            </div>
-          </div>
-
-          <div
-            :class="['wpit-group', { 'input-error': errors.assign }]"
-            class="form-control mb-4"
-          >
-            <label class="wpit-label label" for="ticketAssign">{{
-              translations.assigned_to
-            }}</label>
-            <select
-              v-model="newTicket.asigned"
-              class="wpit-input input input-bordered"
-            >
-              <option v-for="user in teamUsers" :key="user.id" :value="user.id">
-                {{ user.name }}
-              </option>
-            </select>
-          </div>
-
-          <div
-            :class="['wpit-group', { 'input-error': errors.priority }]"
-            class="form-control mb-4"
-          >
-            <label class="wpit-label label" for="priority">{{
-              translations.priority
-            }}</label>
-            <select
-              v-model="newTicket.priority"
-              id="priority"
-              class="wpit-input input input-bordered"
-            >
-              <option
-                v-for="priority in priorities"
-                :key="priority.id"
-                :value="priority.id"
-              >
-                {{ priority.name }}
-              </option>
-            </select>
-          </div>
-
-          <input
-            type="file"
-            @change="handleFileUpload"
-            class="file-input w-full mb-4"
-          />
-
-          <div class="modal-action">
-            <button type="submit" class="btn btn-primary w-full rounded-full">
-              {{ translations.add }}
-            </button>
-          </div>
-        </form>
-      </div>
-    </dialog>
-
-    <dialog id="ticket-detail" class="modal">
-      <div class="modal-box w-full max-w-2xl h-auto">
-        <button
-          @click="closeTicketDetail"
-          class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-        >
-          ✕
-        </button>
-
-        <div v-if="activeTicket">
-          <div v-if="loadingDetails">
-            <div class="flex w-full flex-col gap-4">
-              <div class="flex items-center gap-4">
-                <div class="flex flex-col gap-4">
-                  <div class="skeleton h-4 w-28"></div>
-                  <div class="skeleton h-4 w-32"></div>
-                  <div class="skeleton h-4 w-52"></div>
+    <template v-else-if="result && view === 'list'">
+      <table class="list" :aria-busy="loading">
+        <thead>
+          <tr>
+            <th>{{ t("ticket") }}</th>
+            <th>{{ t("status") }}</th>
+            <th>{{ t("priority") }}</th>
+            <th>{{ t("assigned_to") }}</th>
+            <th>{{ t("created") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="ticket in result.tickets" :key="ticket.id" :class="{ archived: ticket.archived, current: ticket.id === openId }" @click="open(ticket, $event)">
+            <td>
+              <div class="cell-title">
+                <TicketShot :ticket="ticket" />
+                <div>
+                  <button type="button" class="title-btn">{{ ticket.title }}</button>
+                  <small>
+                    {{ ticket.page_path }}
+                    <span v-if="ticket.comments_count" class="count" :title="t('comments')"><MessageSquare :size="12" /> {{ ticket.comments_count }}</span>
+                  </small>
                 </div>
-                <div class="skeleton h-32 w-52"></div>
               </div>
-            </div>
-          </div>
-          <div v-else>
-            <div class="flex justify-between items-center">
-              <h3 class="text-lg font-bold mb-4 mt-4">{{ details.title }}</h3>
+            </td>
+            <td><span class="status" :class="`is-${ticket.status}`">{{ statusName(ticket.status) }}</span></td>
+            <td><PriorityLevel :id="ticket.priority" /></td>
+            <td>
+              <span v-if="ticket.assignee" class="person"><PersonAvatar :name="ticket.assignee.name" /> {{ ticket.assignee.name }}</span>
+              <span v-else class="note">{{ t("nobody") }}</span>
+            </td>
+            <td><time :title="fullDate(ticket.created_at)">{{ shortDate(ticket.created_at) }}</time><small>{{ ticket.author }}</small></td>
+          </tr>
+        </tbody>
+      </table>
+      <footer class="pager">
+        <span>{{ t("ticket_count", { count: result.total }) }}</span>
+        <select v-model.number="perPage" :aria-label="t('per_page')">
+          <option v-for="size in [20, 50, 100]" :key="size" :value="size">{{ t("per_page_count", { count: size }) }}</option>
+        </select>
+        <template v-if="result.pages > 1">
+          <button type="button" class="btn" :disabled="page === 1" @click="page--">{{ t("previous") }}</button>
+          <span>{{ t("page_of", { page, pages: result.pages }) }}</span>
+          <button type="button" class="btn" :disabled="page >= result.pages" @click="page++">{{ t("next") }}</button>
+        </template>
+      </footer>
+    </template>
+
+    <template v-else-if="result">
+      <div class="board" :aria-busy="loading">
+        <section
+          v-for="status in filters.status ? [filters.status] : STATUSES"
+          :key="status"
+          class="column"
+          :class="[`is-${status}`, { over: over === status }]"
+          @dragover.prevent="over = status"
+          @dragleave.self="over = null"
+          @drop.prevent="drop(status, $event.currentTarget)"
+        >
+          <h2>{{ statusName(status) }} <span>{{ columns[status].length }}</span></h2>
+          <TransitionGroup tag="div" name="card" class="cards">
+            <article
+              v-for="ticket in columns[status]"
+              :key="ticket.id"
+              class="card"
+              :class="{ archived: ticket.archived }"
+              draggable="true"
+              @dragstart="dragStart($event, ticket)"
+              @dragend="over = null"
+              @click="open(ticket, $event)"
+            >
+              <TicketShot :ticket="ticket" />
               <button
-                @click="showDeleteConfirmationModal"
-                class="btn btn-danger mt-4 mb-4"
+                v-if="!['resolved', 'closed'].includes(ticket.status)"
+                type="button"
+                class="quick"
+                :title="t('mark_resolved')"
+                :aria-label="t('mark_resolved')"
+                @click.stop="move(ticket, 'resolved', $event.currentTarget)"
               >
-                {{ translations.delete_ticket }}
+                <Check :size="18" />
               </button>
-            </div>
-            <div class="flex justify-between">
-              <div>
-                <div class="mb-1">
-                  <strong>{{ translations.description }} :</strong>
-                  <div v-html="details.description"></div>
-                </div>
-                <div class="mb-1">
-                  <strong>{{ translations.priority }} :</strong>
-                  {{ details.priority_name }}
-                </div>
-                <div class="mb-1">
-                  <strong>{{ translations.status }} :</strong> {{ statusLabel }}
-                </div>
-                <div class="mb-1">
-                  <strong>{{ translations.created_by }} :</strong>
-                  {{ details.author }}
-                </div>
-                <div class="mb-1" v-if="details.assigned_user_name">
-                  <strong>{{ translations.assigned_to }} :</strong>
-                  {{ details.assigned_user_name }}
-                </div>
-                <div class="mb-1">
-                  <strong>{{ translations.creation_date }} :</strong>
-                  {{ details.date }}
-                </div>
+              <button type="button" class="title-btn">{{ ticket.title }}</button>
+              <div class="card-foot">
+                <PriorityLevel :id="ticket.priority" />
+                <span v-if="ticket.comments_count" class="count" :title="t('comments')"><MessageSquare :size="13" /> {{ ticket.comments_count }}</span>
+                <PersonAvatar v-if="ticket.assignee" :name="ticket.assignee.name" />
               </div>
-              <div v-if="details.attachment_url" class="ms-4 min-w-60 max-w-64">
-                <a :href="details.attachment_url" target="_blank">
-                  <img :src="details.attachment_url" width="100%" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div v-if="details.ticket_info" class="mb-1">
-          <a
-            @click="toggleAdditionalInfo"
-            href="javascript:void(0)"
-            class="text-blue-500 btn btn-xs"
-          >
-            {{
-              showAdditionalInfo
-                ? translations.hide_info
-                : translations.see_more_info
-            }}
-          </a>
-        </div>
-
-        <!-- Afficher les informations supplémentaires uniquement si elles existent -->
-        <div v-if="details.ticket_info && showAdditionalInfo" class="mt-2">
-          <ul class="bg-gray-100 p-2 rounded text-sm">
-            <li
-              v-for="(info, index) in formattedTicketInfo"
-              :key="index"
-              class="mb-1"
-            >
-              <strong>{{ info.title }} : </strong>
-              <template v-if="info.isUrl">
-                <a
-                  :href="info.value"
-                  target="_blank"
-                  class="text-blue-500 underline"
-                >
-                  {{ info.value }}
-                </a>
-              </template>
-              <template v-else>
-                {{ info.value }}
-              </template>
-            </li>
-          </ul>
-        </div>
-        <div class="divider"></div>
-        <div class="wpit-group form-control mb-4">
-          <label class="wpit-label label"
-            >{{ translations.change_status }} :</label
-          >
-          <select
-            v-model="details.status"
-            @change="confirmUpdateStatus(details.id, details.status)"
-            class="wpit-input input input-bordered"
-          >
-            <option value="new">{{ translations.new }}</option>
-            <option value="waiting">{{ translations.waiting }}</option>
-            <option value="in_progress">{{ translations.in_progress }}</option>
-            <option value="resolved">{{ translations.resolved }}</option>
-            <option value="closed">{{ translations.closed }}</option>
-          </select>
-        </div>
-        <div class="divider"></div>
-        <div v-if="loadingDetails">
-          <div class="flex w-full flex-col gap-4">
-            <div class="skeleton h-4 w-56"></div>
-            <div class="skeleton h-4 w-72"></div>
-            <div class="skeleton h-4 w-full"></div>
-          </div>
-        </div>
-        <div v-else class="mt-4">
-          <h4 class="text-lg font-bold">{{ translations.comments }}</h4>
-          <form
-            @submit.prevent="submitComment"
-            class="mt-4"
-            v-if="activeTicket"
-          >
-            <textarea
-              v-model="newComment"
-              class="textarea textarea-bordered w-full"
-              :placeholder="translations.add_comment"
-            ></textarea>
-            <div class="modal-action mt-2">
-              <button
-                type="submit"
-                class="btn btn-primary"
-                :disabled="!newComment"
-              >
-                {{ translations.send }}
-              </button>
-            </div>
-          </form>
-          <ul class="mt-2 space-y-2">
-            <li
-              v-for="comment in comments"
-              :key="comment.id"
-              class="p-4 bg-gray-100 rounded-md"
-            >
-              <p>{{ comment.comment }}</p>
-              <p class="text-sm text-gray-500">
-                {{ translations.posted_by }} {{ comment.author }}
-                {{ translations.on }} {{ comment.date }}
-              </p>
-            </li>
-          </ul>
-        </div>
+            </article>
+          </TransitionGroup>
+        </section>
       </div>
-    </dialog>
+      <p v-if="result.total > result.tickets.length" class="note">{{ t("board_limit", { count: result.tickets.length, total: result.total }) }}</p>
+    </template>
+
+    <Modal v-if="openId" :label="t('ticket')" kind="wide" @close="openId = null">
+      <TicketView
+        :id="openId"
+        :summary="current"
+        :origin="origin"
+        :previous="neighbours[0]"
+        :next="neighbours[1]"
+        link-to-page
+        @go="openId = $event"
+        @close="openId = null"
+        @changed="refresh"
+        @deleted="onDeleted"
+      />
+    </Modal>
+
+    <Feedback />
   </div>
 </template>
 
-<script>
-import { Notyf } from "notyf";
-import { VueEditor } from "vue3-editor";
-export default {
-  name: "Dashboard",
-  components: { VueEditor },
-  data() {
-    const translations = window.WPIT_Admin.WPIT_trans;
-    return {
-      loading: false,
-      loadingDetails: false,
-      skeletonRows: 5,
-      priorities: [],
-      tickets: [],
-      totalTicket: 0,
-      ticketsNew: 0,
-      ticketsWaiting: 0,
-      ticketsResolved: 0,
-      ticketsInProgress: 0,
-      ticketsClosed: 0,
-      newTicket: {
-        title: "",
-        content: "",
-        priority: null,
-        asigned: null,
-        file: null,
-      },
-      errors: {
-        title: false,
-        content: false,
-        priority: false,
-      },
-      teamUsers: [],
-      activeTicket: null,
-      showAdditionalInfo: false,
-      details: [],
-      comments: [],
-      newComment: "",
-      showConfirmationModal: false,
-      ticketIdToUpdate: null,
-      statusToConfirm: "",
-      currentPage: 1,
-      perPage: 10,
-      perPageOptions: [5, 10, 20, 50],
-      totalPages: 1,
-      paginationButtons: [],
-      statusOptions: [
-        {
-          value: "new",
-          label: translations.new,
-          colorClass: "bg-blue-500 text-white",
-        },
-        {
-          value: "in_progress",
-          label: translations.in_progress,
-          colorClass: "bg-yellow-500 text-white",
-        },
-        {
-          value: "waiting",
-          label: translations.waiting,
-          colorClass: "bg-orange-500 text-white",
-        },
-        {
-          value: "resolved",
-          label: translations.resolved,
-          colorClass: "bg-green-500 text-white",
-        },
-        {
-          value: "closed",
-          label: translations.closed,
-          colorClass: "bg-gray-500 text-white",
-        },
-      ],
-      selectedStatusLabel: "",
-      toolbarOptions: [
-        ["bold", "italic", "underline", "strike"],
-        ["link"],
-        [{ list: "ordered" }, { list: "bullet" }],
-        [{ header: [1, 2, 3, 4, 5, 6, false] }],
-        [{ color: [] }, { background: [] }],
-        [{ align: [] }],
-        [{ align: "right" }, { align: "center" }, { align: "justify" }],
-        ["clean"],
-        ["html"],
-      ],
-    };
-  },
-  mounted() {
-    this.fetchPriorities();
-    this.fetchTickets();
-    this.initializeNotyf();
-    this.fetchTeamUsers();
-  },
-  watch: {
-    currentPage() {
-      this.generatePaginationButtons();
-    },
-    totalPages() {
-      this.generatePaginationButtons();
-    },
-  },
-  computed: {
-    translations() {
-      return window.WPIT_Admin.WPIT_trans;
-    },
-    statusLabel() {
-      const statusOption = this.statusOptions.find(
-        (option) => option.value === this.details.status
-      );
-      return statusOption ? statusOption.label : this.details.status;
-    },
-    formattedTicketInfo() {
-      if (!this.details || !this.details.ticket_info) {
-        // Retourner un tableau vide si aucune information n'est disponible
-        return [];
-      }
+<script setup>
+import { computed, reactive, ref, watch } from "vue";
+import { Check, Kanban, MessageSquare, Rows3, Search } from "@lucide/vue";
+import { api, config, t } from "@/js/api";
+import { attempt } from "@/js/feedback";
+import { STATUSES, fullDate, shortDate, statusName } from "@/js/format";
+import { celebrate } from "@/js/motion";
+import AppBand from "@/components/AppBand.vue";
+import Feedback from "@/components/Feedback.vue";
+import Modal from "@/components/Modal.vue";
+import PersonAvatar from "@/components/PersonAvatar.vue";
+import PriorityLevel from "@/components/PriorityLevel.vue";
+import TicketShot from "@/components/TicketShot.vue";
+import TicketView from "@/components/TicketView.vue";
+import WelcomeGuide from "@/components/WelcomeGuide.vue";
 
-      try {
-        const info = JSON.parse(this.details.ticket_info);
+const VIEW_KEY = "wbbd-affichage";
+const views = [
+  { value: "list", label: "view_list", icon: Rows3 },
+  { value: "board", label: "view_board", icon: Kanban },
+];
+const scopes = [config.user.manager && "", config.user.team && "assigned", "mine"].filter((value) => value !== false);
+let NO_FILTER = { status: "" };
 
-        const isUrl = (value) => {
-          const urlRegex = /^(https?:\/\/[^\s$.?#].[^\s]*)$/i;
-          return urlRegex.test(value);
-        };
+const filters = reactive({ scope: scopes[0], ...NO_FILTER });
+const search = ref("");
+const page = ref(1);
+const perPage = ref(20);
+// Les colonnes montrent mieux les captures, sauf sur un écran étroit.
+const view = ref(localStorage.getItem(VIEW_KEY) ?? (innerWidth > 900 ? "board" : "list"));
+const result = ref(null);
+const stats = ref(null);
+const error = ref("");
+const loading = ref(false);
+const openId = ref(Number(new URLSearchParams(location.search).get("ticket")) || null);
+const origin = ref(null);
+const over = ref(null);
+let dragged = null;
 
-        return [
-          {
-            title: this.translations.page_url,
-            value: info.url || this.translations.no_info_available,
-            isUrl: isUrl(info.url),
-          },
-          {
-            title: this.translations.page_title,
-            value: info.title || this.translations.no_info_available,
-            isUrl: false,
-          },
-          {
-            title: this.translations.user_agent,
-            value: info.userAgent || this.translations.no_info_available,
-            isUrl: false,
-          },
-          {
-            title: this.translations.browser_language,
-            value: info.browserLanguage || this.translations.no_info_available,
-            isUrl: false,
-          },
-          {
-            title: this.translations.platform,
-            value: info.platform || this.translations.no_info_available,
-            isUrl: false,
-          },
-          {
-            title: this.translations.screen_resolution,
-            value: info.screenResolution || this.translations.no_info_available,
-            isUrl: false,
-          },
-          {
-            title: this.translations.viewport_size,
-            value: info.viewportSize || this.translations.no_info_available,
-            isUrl: false,
-          },
-          {
-            title: this.translations.referrer,
-            value: info.referrer || this.translations.no_referrer,
-            isUrl: isUrl(info.referrer),
-          },
-        ];
-      } catch (error) {
-        console.error("Error parsing ticket info JSON: ", error);
-        return [];
-      }
-    },
-  },
-  methods: {
-    toggleAdditionalInfo() {
-      this.showAdditionalInfo = !this.showAdditionalInfo;
-    },
-    getStatusLabel(statusValue) {
-      const status = this.statusOptions.find(
-        (option) => option.value === statusValue
-      );
-      return status
-        ? status
-        : { label: statusValue, colorClass: "bg-gray-300 text-black" };
-    },
-    initializeNotyf() {
-      this.notyf = new Notyf({
-        duration: 3000,
-        position: { x: "right", y: "bottom" },
-      });
-    },
-    fetchTickets(page = 1) {
-      this.loading = true;
-      fetch(
-        `/wp-json/wbugboard/v1/tickets?page=${page}&per_page=${this.perPage}`
-      )
-        .then((response) => response.json())
-        .then((data) => {
-          this.tickets = data.tickets;
-          this.totalTicket = data.total_tickets;
-          this.ticketsNew = data.status_counts.new;
-          this.ticketsWaiting = data.status_counts.waiting;
-          this.ticketsInProgress = data.status_counts.in_progress;
-          this.ticketsResolved = data.status_counts.resolved;
-          this.ticketsClosed = data.status_counts.closed;
-          this.totalPages = data.total_pages;
-          this.currentPage = page;
-          this.loading = false;
-        })
-        .catch((error) => {
-          console.error("Erreur lors de la récupération des priorités:", error);
-          this.notyf.error(
-            `Erreur lors de la récupération des tickets: ${error}`
-          );
-          this.loading = false;
-        });
-    },
-    fetchTeamUsers() {
-      fetch("/wp-json/wbugboard/v1/team", {
-        method: "GET",
-        headers: {
-          "X-WP-Nonce": WPIT_Admin.nonce,
-        },
-      })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Erreur HTTP");
-          }
-          return response.json();
-        })
-        .then((data) => {
-          this.teamUsers = data;
-        })
-        .catch((error) => {
-          console.error(
-            "Erreur lors de la récupération des utilisateurs:",
-            error
-          );
-        });
-    },
-    perPageChanged() {
-      this.fetchTickets(1);
-    },
+const filtered = computed(() => Boolean(search.value || Object.keys(NO_FILTER).some((key) => filters[key])));
+const headline = computed(() => {
+  if (!stats.value?.total) return t("tickets");
+  const { new: created, in_progress, waiting } = stats.value.statuses;
+  const count = created + in_progress + waiting;
+  return count > 1 ? t("open_tickets", { count }) : t(count ? "one_open_ticket" : "no_open_ticket");
+});
+const columns = computed(() => Object.fromEntries(STATUSES.map((status) => [status, result.value.tickets.filter((ticket) => ticket.status === status)])));
 
-    generatePaginationButtons() {
-      const buttons = [];
-      const maxButtons = 10;
+// Ordre affiché à l'écran, pour passer d'un ticket à l'autre.
+const ordered = computed(() => {
+  if (!result.value) return [];
+  return view.value === "board" ? STATUSES.flatMap((status) => columns.value[status]) : result.value.tickets;
+});
+const position = computed(() => ordered.value.findIndex(({ id }) => id === openId.value));
+const current = computed(() => ordered.value[position.value] ?? null);
+const neighbours = computed(() => (position.value < 0 ? [null, null] : [-1, 1].map((step) => ordered.value[position.value + step]?.id ?? null)));
 
-      if (this.totalPages <= maxButtons) {
-        for (let i = 1; i <= this.totalPages; i++) {
-          buttons.push(i);
-        }
-      } else {
-        let startPage = Math.max(1, this.currentPage - 2);
-        let endPage = Math.min(this.totalPages, this.currentPage + 2);
+function open(ticket, event) {
+  origin.value = event.currentTarget.querySelector(".ticket-shot img")?.getBoundingClientRect() ?? null;
+  openId.value = ticket.id;
+}
 
-        if (this.currentPage <= 3) {
-          endPage = maxButtons;
-        } else if (this.currentPage >= this.totalPages - 2) {
-          startPage = this.totalPages - maxButtons + 1;
-        }
+let request = 0;
+async function load() {
+  const current = ++request;
+  loading.value = true;
+  try {
+    const size = view.value === "board" ? { per_page: 100 } : { page: page.value, per_page: perPage.value };
+    const data = await api("/tickets", { query: { ...filters, search: search.value, ...size } });
+    if (current !== request) return;
+    // La dernière page peut disparaître après une suppression.
+    if (data.pages && page.value > data.pages) {
+      page.value = data.pages;
+      return;
+    }
+    result.value = data;
+    error.value = "";
+  } catch (failure) {
+    if (current === request) error.value = failure.message;
+  } finally {
+    if (current === request) loading.value = false;
+  }
+}
+const loadStats = async () => (stats.value = (await api("/stats").catch(() => null)) ?? stats.value);
+const refresh = () => Promise.all([load(), loadStats()]);
+refresh();
 
-        for (let i = startPage; i <= endPage; i++) {
-          buttons.push(i);
-        }
-      }
+// Un changement de filtre ramène à la première page, avec un seul chargement.
+const reload = () => (page.value === 1 ? load() : (page.value = 1));
+watch(page, load);
+watch([filters, view, perPage], reload);
+let timer = 0;
+watch(search, () => {
+  clearTimeout(timer);
+  timer = setTimeout(reload, 250);
+});
 
-      this.paginationButtons = buttons;
-    },
-    goToPage(page) {
-      if (page >= 1 && page <= this.totalPages) {
-        this.fetchTickets(page);
-      }
-    },
+// L'adresse suit le ticket ouvert : elle peut être copiée et partagée.
+watch(openId, (id) => {
+  const url = new URL(location.href);
+  if (id) url.searchParams.set("ticket", id);
+  else url.searchParams.delete("ticket");
+  history.replaceState(null, "", url);
+});
 
-    fetchPriorities() {
-      fetch("/wp-json/wbugboard/v1/priorities")
-        .then((response) => response.json())
-        .then((data) => {
-          this.priorities = data;
-        })
-        .catch((error) => {
-          console.error(
-            "Erreur lors de la récupération des priorités :",
-            error
-          );
-          this.notyf.error(
-            `Erreur lors de la récupération des priorités : ${error}`
-          );
-        });
-    },
+function toggleStatus(status) {
+  filters.status = filters.status === status ? "" : status;
+}
 
-    handleFileUpload(event) {
-      this.newTicket.file = event.target.files[0];
-    },
-    openTicketModal() {
-      document.getElementById("ticket-modal").showModal();
-    },
-    closeTicketModal() {
-      document.getElementById("ticket-modal").close();
-    },
-    confirmUpdateStatus(ticketId, status) {
-      this.ticketIdToUpdate = ticketId;
-      this.statusToConfirm = status;
-      const selectedOption = this.statusOptions.find(
-        (option) => option.value === status
-      );
-      this.selectedStatusLabel = selectedOption ? selectedOption.label : "";
+function clearFilters() {
+  search.value = "";
+  Object.assign(filters, NO_FILTER);
+}
 
-      document.getElementById("confirmation-modal").showModal();
-    },
-    confirmStatusChange() {
-      this.updateTicketStatus(this.ticketIdToUpdate, this.statusToConfirm);
-      this.closeConfirmationModal();
-    },
-    closeConfirmationModal() {
-      document.getElementById("confirmation-modal").close();
-      this.ticketIdToUpdate = null;
-      this.statusToConfirm = "";
-    },
-    updateTicketStatus(ticketId, status) {
-      const formData = new FormData();
-      formData.append("status", status);
+function setView(value) {
+  view.value = value;
+  localStorage.setItem(VIEW_KEY, value);
+}
 
-      fetch(`/wp-json/wbugboard/v1/update-ticket-status/${ticketId}`, {
-        method: "POST",
-        headers: {
-          "X-WP-Nonce": WPIT_Admin.nonce,
-        },
-        body: formData,
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.success) {
-            this.notyf.success(this.translations.ticket_updated);
-            this.fetchTickets();
-          } else {
-            console.error(
-              "Erreur lors de la mise à jour du statut:",
-              data.message
-            );
-            this.notyf.error(
-              `Erreur lors de la récupération des tickets: ${data.message}`
-            );
-          }
-        })
-        .catch((error) => {
-          console.error("Erreur lors de la mise à jour du statut:", error);
-          this.notyf.error(
-            `Erreur lors de la récupération des tickets: ${error}`
-          );
-        });
-    },
-    validateFields() {
-      // Initialiser les erreurs
-      this.errors.title = !this.newTicket.title;
-      this.errors.content = !this.newTicket.content;
-      this.errors.priority = !this.newTicket.priority;
+function dragStart(event, ticket) {
+  dragged = ticket;
+  event.dataTransfer.effectAllowed = "move";
+  event.dataTransfer.setData("text/plain", `#${ticket.id}`);
+}
 
-      // Retourner true si tous les champs sont remplis, false sinon
-      return (
-        !this.errors.title && !this.errors.content && !this.errors.priority
-      );
-    },
-    // Créer un ticket
-    createTicket() {
-      if (!this.validateFields()) {
-        this.notyf.error(this.translations.validation_error); // Message d'erreur global si besoin
-        return;
-      }
-      const formData = new FormData();
-      formData.append("title", this.newTicket.title);
-      formData.append("content", this.newTicket.content);
-      formData.append("priority", this.newTicket.priority);
-      formData.append("asigned", this.newTicket.asigned);
-      if (this.newTicket.file) {
-        formData.append("file", this.newTicket.file);
-      }
+function drop(status, column) {
+  over.value = null;
+  if (dragged && dragged.status !== status) move(dragged, status, column);
+  dragged = null;
+}
 
-      fetch("/wp-json/wbugboard/v1/create-ticket", {
-        method: "POST",
-        headers: {
-          "X-WP-Nonce": WPIT_Admin.nonce,
-        },
-        body: formData,
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.success) {
-            this.newTicket = {
-              title: "",
-              content: "",
-              priority: null,
-              file: null,
-            };
-            this.errors = { title: false, content: false, priority: false }; // Réinitialiser les erreurs
-            this.tickets.unshift(data.ticket);
-            this.closeTicketModal();
-            this.notyf.success(this.translations.ticket_created_success);
-            this.fetchTickets();
-          }
-        });
-    },
+async function move(ticket, status, element) {
+  const previous = ticket.status;
+  ticket.status = status; // Affiché tout de suite, annulé si le serveur refuse
+  if (status === "resolved") celebrate(element.querySelector?.("h2") ?? element);
+  const saved = await attempt(() => api(`/tickets/${ticket.id}`, { method: "POST", body: { status } }), "saved");
+  if (saved) loadStats();
+  else ticket.status = previous;
+}
 
-    viewTicketDetails(ticket) {
-      this.activeTicket = ticket;
-      this.fetchDetails(ticket.id);
-      this.fetchComments(ticket.id);
-      const modal = document.getElementById("ticket-detail");
-      modal.showModal();
-    },
-
-    closeTicketDetail() {
-      const modal = document.getElementById("ticket-detail");
-      modal.close();
-      this.activeTicket = null;
-      this.comments = [];
-    },
-
-    fetchDetails(ticketId) {
-      this.loadingDetails = true;
-      fetch(`/wp-json/wbugboard/v1/get-ticket-details/${ticketId}`)
-        .then((response) => response.json())
-        .then((data) => {
-          this.details = data || [];
-          this.loadingDetails = false;
-        })
-        .catch((error) => {
-          console.error(
-            "Erreur lors de la récupération des commentaires:",
-            error
-          );
-
-          this.notyf.error(
-            `Erreur lors de la récupération des commentaires: ${error}`
-          );
-          this.loadingDetails = false;
-        });
-    },
-    // Récupérer les commentaires associés à un ticket
-    fetchComments(ticketId) {
-      this.loadingDetails = true;
-      fetch(`/wp-json/wbugboard/v1/get-ticket-comments/${ticketId}`)
-        .then((response) => response.json())
-        .then((data) => {
-          this.comments = data.comments || [];
-          this.loadingDetails = false;
-        })
-        .catch((error) => {
-          console.error(
-            "Erreur lors de la récupération des commentaires:",
-            error
-          );
-
-          this.notyf.error(
-            `Erreur lors de la récupération des commentaires: ${error}`
-          );
-          this.loadingDetails = false;
-        });
-    },
-
-    // Soumettre un commentaire
-    submitComment() {
-      const formData = new FormData();
-      formData.append("ticket_id", this.activeTicket.id);
-      formData.append("comment", this.newComment);
-
-      fetch("/wp-json/wbugboard/v1/add-comment", {
-        method: "POST",
-        headers: {
-          "X-WP-Nonce": WPIT_Admin.nonce,
-        },
-        body: formData,
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.success) {
-            this.comments.unshift(data.comment);
-            this.newComment = "";
-          }
-        });
-    },
-    showDeleteConfirmationModal() {
-      document.getElementById("delete-confirmation-modal").showModal();
-    },
-
-    // Ferme la modale de confirmation
-    closeDeleteConfirmationModal() {
-      document.getElementById("delete-confirmation-modal").close();
-    },
-
-    // Confirme la suppression et envoie une requête pour supprimer le ticket
-    confirmDeleteTicket() {
-      if (!this.activeTicket) return;
-
-      fetch(
-        `/wp-json/wbugboard/v1/delete-ticket/${this.activeTicket.id}`,
-        {
-          method: "DELETE",
-          headers: {
-            "X-WP-Nonce": WPIT_Admin.nonce,
-          },
-        }
-      )
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.success) {
-            this.notyf.success(this.translations.ticket_deleted);
-            this.closeTicketDetail();
-            this.fetchTickets();
-          } else {
-            this.notyf.error(`Erreur : ${data.message}`);
-            console.error("Erreur lors de la suppression :", data.message);
-          }
-        })
-        .catch((error) => {
-          this.notyf.error(`Erreur : ${error}`);
-          console.error("Erreur lors de la suppression :", error);
-        })
-        .finally(() => {
-          this.closeDeleteConfirmationModal();
-        });
-    },
-  },
-};
+function onDeleted() {
+  openId.value = null;
+  refresh();
+}
 </script>

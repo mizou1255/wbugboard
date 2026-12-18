@@ -1,45 +1,35 @@
-# WBugBoard 📋
+# WBugBoard
 
-WBugBoard is a powerful issue tracking and ticket management plugin for WordPress. It allows site administrators and users to create, manage, and track support tickets easily, with customizable settings and email notifications.
+Visual bug reporting and client feedback for WordPress. Your clients click on the problem, WBugBoard takes the screenshot. They annotate it and send it, and you follow the fix on a board in the WordPress admin.
 
-## Features ✨
+▶️ [Watch the 3-minute tour](https://www.youtube.com/watch?v=oGvEY6lNHGI)
 
-- **Ticket Management**: Users can create and manage support tickets with different priority levels and statuses.
-- **Role-Based Access**: Control which user roles can access and create tickets.
-- **Email Notifications**: Customizable email notifications for administrators and users.
-- **File Attachments**: Users can attach files to their tickets.
-- **Maintenance Mode**: Control frontend availability with a maintenance mode setting.
+- **Plugin on WordPress.org:** https://wordpress.org/plugins/wbugboard/
+- **WBugBoard PRO** (guest links, admin reporting, time tracking, Slack, GitHub and more): https://moezbettoumi.fr/wbugboard
 
-## Requirements ⚙️
+This repository holds the source code of the free plugin, as published on WordPress.org.
 
-- WordPress 6.2 or higher
-- PHP 8.0 or higher
+## Requirements
 
-## Installation 📥
+- WordPress 6.2 or later
+- PHP 8.0 or later
+- Node.js 18 or later, only to rebuild the interface
 
-1. Download or clone this repository into the `wp-content/plugins` directory of your WordPress installation:
-   ```bash
-   git clone https://github.com/mizou1255/wbugboard.git
-   ```
-2. Activate the plugin through the Plugins menu in WordPress.
-3. Customize the settings from the WBugBoard menu in the WordPress admin dashboard.
+## Rebuild the interface
 
-## Contributing 🤝
+The files in `assets/dist` are compiled from the Vue components and JavaScript in `src`:
 
-Feel free to contribute to this project! Please follow these steps:
+```bash
+npm ci
+npm run build
+```
 
-1. Fork the repository.
-2. Create a new branch for your feature (git checkout -b feature/new-feature).
-3. Commit your changes (git commit -am 'Add new feature').
-4. Push to the branch (git push origin feature/new-feature).
-5. Open a Pull Request.
+With the versions locked in `package-lock.json`, the build gives the same files as the published plugin.
+
+## Support
+
+Use the [support forum on WordPress.org](https://wordpress.org/support/plugin/wbugboard/).
 
 ## License
 
-WBugBoard is licensed under the GPLv2 or later. For more information, see [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html).
-
-## Credits
-
-- **Author:** Moez BETTOUMI
-- **Website:** [https://moezbettoumi.fr](https://moezbettoumi.fr)
-- **Donate:** [https://buymeacoffee.com/mizou1253](https://buymeacoffee.com/mizou1253)
+GPL-2.0-or-later, see `license.txt`.
